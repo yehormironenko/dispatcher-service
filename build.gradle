@@ -26,7 +26,6 @@ repositories {
 }
 
 ext {
-    springCloudVersion ='2023.0.1'
     avroSerializerVersion='7.6.0'
     avroVersion='1.11.3'
     lokiAppenderVersion = '1.5.1'
@@ -36,7 +35,6 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.kafka:spring-kafka'
-    implementation 'org.springframework.cloud:spring-cloud-starter-config'
     implementation 'org.springframework.retry:spring-retry'
     implementation "io.confluent:kafka-avro-serializer:${avroSerializerVersion}"
     implementation "org.apache.avro:avro:${avroVersion}"
@@ -51,11 +49,6 @@ dependencies {
     testImplementation 'org.testcontainers:kafka'
 }
 
-dependencyManagement {
-    imports {
-        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
-    }
-}
 
 bootBuildImage {
     imageName = "${project.name}"
